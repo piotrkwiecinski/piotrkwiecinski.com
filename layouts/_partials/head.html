@@ -43,14 +43,14 @@
 />
 <meta property="og:site_name" content="{{ site.Title }}" />
 {{- with resources.Get "images/piotr-kwiecinski.jpg" }}
-{{- $og := .Process "fill 400x400 jpg q85" }}
-<meta property="og:image" content="{{ $og.Permalink }}" />
+<meta
+  property="og:image"
+  content="{{ (.Process `fill 400x400 jpg q85`).Permalink }}"
+/>
 <meta property="og:image:width" content="400" />
 <meta property="og:image:height" content="400" />
 <meta property="og:image:alt" content="Portrait of {{ site.Params.author }}" />
-{{- end }}
-
-{{- if eq .Kind "404" }}
+{{- end }} {{- if eq .Kind "404" }}
 <meta name="robots" content="noindex" />
 {{- else }}
 <link rel="canonical" href="{{ .Permalink }}" />

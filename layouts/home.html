@@ -1,10 +1,9 @@
 {{ define "main" }}
 <header class="intro">
   {{- with resources.Get "images/piotr-kwiecinski.jpg" }}
-  {{- $img := .Process "fill 256x256 webp q85" }}
   <img
     class="avatar"
-    src="{{ $img.RelPermalink }}"
+    src="{{ (.Process `fill 256x256 webp q85`).RelPermalink }}"
     width="112"
     height="112"
     alt="Portrait of {{ site.Params.author }}"
