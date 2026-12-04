@@ -10,44 +10,38 @@
     <li>{{ . }}</li>
     {{- end }}
   </ul>
-  {{- end }}
-  {{- with .Description }}
+  {{- end }} {{- with .Description }}
   <p class="lede">{{ . }}</p>
   {{- end }}
 </header>
 <article class="prose">{{ .Content }}</article>
 
-
-{{- $dir := .File.ContentBaseName }}
-{{- with .Params.screens }}
+{{- $dir := .File.ContentBaseName }} {{- with .Params.screens }}
 <section class="screens" aria-labelledby="screens-title">
   <h2 id="screens-title">Screens</h2>
-  {{- range . }}
-  {{- $screen := . }}
+  {{- range . }} {{- $screen := . }}
   <figure class="screen">
     <div class="phones">
-      {{- range slice "light" "dark" }}
-      {{- $scheme := . }}
-      {{- with resources.Get (printf "images/%s/%s-%s.png" $dir $screen.name $scheme) }}
-      {{- $small := .Resize "390x webp q80" }}
-      {{- $large := .Resize "780x webp q80" }}
-      {{- $strip := index (.Crop "4x4 TopLeft").Colors 0 }}
+      {{- range slice "light" "dark" }} {{- $scheme := . }} {{- with
+      resources.Get (printf "images/%s/%s-%s.png" $dir $screen.name $scheme) }}
       <div class="phone-wrap">
-        <div class="phone" style="--strip: {{ $strip }}">
+        <div
+          class="phone"
+          style="--strip: {{ index (.Crop `4x4 TopLeft`).Colors 0 }}"
+        >
           <img
-            src="{{ $small.RelPermalink }}"
-            srcset="{{ $small.RelPermalink }} 390w, {{ $large.RelPermalink }} 780w"
+            src="{{ (.Resize `390x webp q80`).RelPermalink }}"
+            srcset="{{ (.Resize `390x webp q80`).RelPermalink }} 390w, {{ (.Resize `780x webp q80`).RelPermalink }} 780w"
             sizes="(min-width: 36rem) 15rem, 42vw"
-            width="{{ $small.Width }}"
-            height="{{ $small.Height }}"
+            width="{{ (.Resize `390x webp q80`).Width }}"
+            height="{{ (.Resize `390x webp q80`).Height }}"
             alt="{{ $screen.title }} screen in {{ $scheme }} mode"
             loading="lazy"
           />
         </div>
         <span class="phone-label">{{ $scheme | strings.FirstUpper }}</span>
       </div>
-      {{- end }}
-      {{- end }}
+      {{- end }} {{- end }}
     </div>
     <figcaption>
       <strong>{{ $screen.title }}.</strong> {{ $screen.caption }}
@@ -55,5 +49,4 @@
   </figure>
   {{- end }}
 </section>
-{{- end }}
-{{ end }}
+{{- end }} {{ end }}

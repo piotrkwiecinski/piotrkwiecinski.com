@@ -11,14 +11,13 @@
 <ul class="cards">
   {{- range .Params.items }}
   <li class="card-item">
-    {{- with .icon }}
-    {{- with resources.Get (printf "icons/%s.svg" .) }}
+    {{- with .icon }} {{- with resources.Get (printf "icons/%s.svg" .) }}
     <span class="card-logo" aria-hidden="true">{{ .Content | safeHTML }}</span>
-    {{- end }}
-    {{- end }}
+    {{- end }} {{- end }}
     <div>
       <h2>
-        {{- with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .url }}</a>{{ end -}}
+        {{- with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .url }}</a
+        >{{ end -}}
       </h2>
       {{- with .note }}
       <p>{{ . | markdownify }}</p>
