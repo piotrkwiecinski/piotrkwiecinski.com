@@ -32,6 +32,7 @@
   --rule: #dedad1;
   --accent: #0d6aa8;
   --glow: rgb(30 139 205 / 0.07);
+  --surface: color-mix(in srgb, var(--fg) 3%, var(--bg));
   --display: 'Fraunces', Georgia, serif;
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -190,10 +191,16 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.links a::after {
-  content: ' ↗';
+/* External links get an arrow, so they stand apart from pages on this site.
+   The empty alt text keeps screen readers from announcing it. */
+a[href^='http:']::after,
+a[href^='https:']::after {
+  content: '↗';
+  content: '↗' / '';
   display: inline-block;
   margin-left: 0.15em;
+  font-size: 0.85em;
+  text-decoration: none;
   transition: transform 0.2s ease;
 }
 
@@ -203,8 +210,10 @@ a:focus-visible {
   text-decoration-thickness: 1px;
 }
 
-.links a:hover::after,
-.links a:focus-visible::after {
+a[href^='http:']:hover::after,
+a[href^='http:']:focus-visible::after,
+a[href^='https:']:hover::after,
+a[href^='https:']:focus-visible::after {
   transform: translate(2px, -2px);
 }
 
@@ -244,4 +253,280 @@ footer p {
       transform: translateY(8px);
     }
   }
+}
+
+/* Posts */
+.post-head h1 {
+  margin-bottom: 1rem;
+}
+
+.post-head .eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-head .eyebrow a:hover,
+.post-head .eyebrow a:focus-visible {
+  color: var(--accent);
+}
+
+.lede {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--fg);
+  margin-bottom: 2.25rem;
+}
+
+.prose {
+  font-size: 1.125rem;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  hanging-punctuation: first;
+}
+
+.prose h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  margin: 2.75rem 0 1rem;
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
+}
+
+/* Site navigation: pinned to the top, with the page centred below it. */
+.site-nav {
+  width: 100%;
+  max-width: 35rem;
+  margin: -1rem auto auto;
+  padding-bottom: 3rem;
+}
+
+footer {
+  margin-bottom: auto;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent);
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--fg);
+  border-bottom-color: var(--photo-blue);
+}
+
+/* Cards: Projects and Uses. */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.card-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.card-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--fg);
+}
+
+.card-logo svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.card-item h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--fg);
+  margin: 0 0 0.25rem;
+}
+
+.card-item h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-item h2 a:hover,
+.card-item h2 a:focus-visible {
+  color: var(--accent);
+}
+
+.card-item p {
+  margin: 0;
+}
+
+/* Project showcase */
+.screens > h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  margin: 2.75rem 0 1rem;
+}
+
+.screen {
+  margin: 0 0 3.5rem;
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 2.5rem);
+}
+
+.phone-wrap {
+  flex: 0 1 15rem;
+  min-width: 0;
+  text-align: center;
+}
+
+/* A phone drawn in CSS: dark frame, side buttons, a status-bar strip in the
+   app's own background colour and a dynamic island over it. */
+.phone {
+  --frame: #1c1d20;
+  position: relative;
+  padding: 0.55rem;
+  border-radius: 2.4rem;
+  background: var(--frame);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent),
+    0 24px 48px -20px rgb(0 0 0 / 0.45);
+}
+
+.phone::before {
+  /* Dynamic island. */
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 50%;
+  width: 30%;
+  height: 0.95rem;
+  transform: translateX(-50%);
+  border-radius: 1rem;
+  background: #000;
+}
+
+.phone::after {
+  /* Power button. */
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 28%;
+  width: 3px;
+  height: 14%;
+  border-radius: 0 2px 2px 0;
+  background: var(--frame);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-top: 1.9rem solid var(--strip);
+  border-radius: 1.9rem;
+  background: var(--strip);
+}
+
+.phone-label {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.screen figcaption {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.screen figcaption strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.pills li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rule));
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
